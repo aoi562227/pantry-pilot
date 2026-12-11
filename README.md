@@ -4,6 +4,8 @@
 
 Pantry Pilot keeps the fridge, the freezer, the pantry and the counter in one list, watches what is about to turn, shows what can be cooked from what is already there, and keeps a waste log you cannot quietly edit. An assistant answers questions about that shelf and changes it when you ask, in your own browser, on your own model key. When something will not be eaten in time, the assistant can ask the **Open Fridge** partner site which community fridges are open and what they accept, after you agree to the contact.
 
+**Live site:** https://aoi562227.github.io/pantry-pilot/ · **Partner site (Open Fridge):** https://aoi562227.github.io/pantry-pilot/donate/
+
 Everything here follows the [Minimum Viable Specification for a Worldwide Agentic Web](https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md) (MVP Profile 0.3, 18 November 2026) and is built for the [Open Agentic Web Challenge](https://cognizant-agenticweb.devpost.com/).
 
 ---
