@@ -1267,6 +1267,23 @@ function wire() {
     });
   }
 
+  // Suggested questions appear only once a model key is in place: without one the runtime
+  // can only answer with its key notice, which the panel already says.
+  window.addEventListener("pantry:assistant", (event) => {
+    const box = document.querySelector("#assistant-suggestions");
+    if (box) box.classList.toggle("hidden", Boolean(event.detail?.needsKey));
+  });
+  for (const chip of document.querySelectorAll("[data-ask]")) {
+    chip.addEventListener("click", () => {
+      const input = document.querySelector("#ns-input");
+      const send = document.querySelector("#ns-send");
+      if (!input || !send) return;
+      input.value = chip.dataset.ask;
+      input.dispatchEvent(new window.Event("input", { bubbles: true }));
+      send.click();
+    });
+  }
+
   window.addEventListener("pantry:render", (event) => {
     const state = event.detail;
     rebuildIndex(state.pantry);

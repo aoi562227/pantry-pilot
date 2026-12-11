@@ -1095,7 +1095,7 @@ export class PantryPage {
       }
       const open = document.createElement("button");
       open.type = "button";
-      open.className = "mt-2 text-[11px] font-semibold text-brand-700 hover:text-brand-900";
+      open.className = "mt-2 block text-[11px] font-semibold text-brand-700 hover:text-brand-900";
       open.dataset.recipe = recipe.id;
       open.textContent = "Show the steps →";
       card.append(open);
