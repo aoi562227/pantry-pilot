@@ -9,7 +9,7 @@ Everything below is ready to paste into the Devpost submission form. Nothing her
 - **Category / theme:** Open agentic web (working website built on standard open web technologies)
 - **Built with:** JavaScript (ES modules), HTML, CSS, the Worldwide Agentic Web MVP Profile 0.3, the nsdeploy browser runtime, Neuro SAN HOCON / JSON agent networks, JSON Schema, localStorage, Node.js 22 (tests only)
 - **Code:** https://github.com/aoi562227/pantry-pilot
-- **Live site:** https://aoi562227.github.io/pantry-pilot/ (see "Before you submit")
+- **Live site:** https://aoi562227.github.io/pantry-pilot/
 - **Partner site:** https://aoi562227.github.io/pantry-pilot/donate/
 
 ## Short description (for the card, ~200 characters)
@@ -82,6 +82,6 @@ Record at https://aoi562227.github.io/pantry-pilot/ with a screen recorder; spea
 
 ## Before you submit
 
-1. **Enable GitHub Pages** for `aoi562227/pantry-pilot` (Settings → Pages → Deploy from a branch → `main` / root), then open the two URLs above and check that the page draws and the assistant's settings panel appears.
+1. ~~Enable GitHub Pages~~ **Done:** the site is live at https://aoi562227.github.io/pantry-pilot/ (from `main`, root) and the partner page at https://aoi562227.github.io/pantry-pilot/donate/. Both were opened from the public address on 11 December 2026: the shelf drew with its twelve starter items and four about to turn, the assistant panel loaded with its five website actions, the Open Fridge page drew its three fridges, and no resource failed.
 2. **Record the demo video** from the live site, in English, and upload it to YouTube as public.
 3. In Devpost, open the Open Agentic Web Challenge, join it, paste this copy, add the video link and the two URLs, and submit.
