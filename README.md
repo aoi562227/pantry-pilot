@@ -21,7 +21,7 @@ Everything here follows the [Minimum Viable Specification for a Worldwide Agenti
 | `bridge/` | The action bridge other agent sites load (this site shares no page actions with other sites). |
 | `donate/` | **Open Fridge**: the partner agent site — page, its own network (`open_fridge`), its own bridge that shares one public read. |
 | `runtime/` | The reference nsdeploy browser runtime (Apache-2.0), copied unchanged. |
-| `tests/` | 22 Node tests: page rules, action registry, published bundle, partner bundle, and a real DOM render of `index.html`. |
+| `tests/` | 27 Node tests: page rules, action registry, published bundle, partner bundle, the runtime's own validation, and a real DOM render of `index.html`. |
 | `tools/` | The official `build_network.mjs` validator and `serve_site.mjs` (CORS for public files) from the agentify-website skill, kept so the network can be rebuilt here. |
 
 ## Run it
@@ -99,7 +99,7 @@ npm test             # node --test "tests/*.test.mjs"
 npm run check        # rebuild check for both networks (must print "up to date")
 ```
 
-What the 22 tests cover:
+What the 27 tests cover:
 
 - the starter shelf, expiry maths (today, tomorrow, yesterday), and that the state reader copies its data;
 - every refusal of `add_item`, `consume_item` and `discard_item` — and that a refusal changes nothing;
@@ -113,9 +113,10 @@ What the 22 tests cover:
 - the confirmation dialog's words for exactly the irreversible actions, and that a refusal from the site's own check opens no dialog;
 - that every id `script.js` looks for exists in `index.html`, and that the page and assistant scripts are loaded as modules;
 - no keys, tokens, absolute local paths or leftover `TODO:` in any published file;
-- a **real render** of `index.html` in jsdom: 12 starter rows, the stats, 4 use-it-soon rows, 3 cookable recipes, then the form adding an item, a refused name, the "Threw away" button writing the waste log, and the "Used 1" button emptying the milk.
+- a **real render** of `index.html` in jsdom: 12 starter rows, the stats, 4 use-it-soon rows, 3 cookable recipes, then the form adding an item, a refused name, the "Threw away" button writing the waste log, and the "Used 1" button emptying the milk;
+- the **runtime's own kernel and registry** (`runtime/kernel.js`, `runtime/actions.js`) loading both networks with no validation errors, accepting all five site actions and the partner's bridge read, and refusing a schema keyword the runtime does not allow.
 
-Current result: **22 passing, 0 failing**, and `npm run check` reports both networks up to date.
+Current result: **27 passing, 0 failing**, and `npm run check` reports both networks up to date.
 
 ## Privacy and security
 

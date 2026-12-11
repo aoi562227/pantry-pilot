@@ -78,7 +78,7 @@ Record at https://aoi562227.github.io/pantry-pilot/ with a screen recorder; spea
 | 2:50–3:30 | Ask: "The bread has gone mouldy — throw it away." → confirmation dialog appears, read it, press **Throw it away** | "Throwing food away is irreversible: it writes the waste log. The site checks the call before the dialog opens, and the dialog shows the item, the amount, the date and the reason. Nothing is thrown away unless I press this." |
 | 3:30–4:10 | Ask: "Where can I take the rest of the bread?" → consent card appears → **Allow** | "This is a second agent site, Open Fridge, with its own manifest and its own network. Before anything is fetched, I get this card with the host and my request. Its agent runs here, on my key, and answers with its own page's facts." |
 | 4:10–4:40 | Cut to https://aoi562227.github.io/pantry-pilot/donate/ | "Open Fridge is a real site: three community fridges, their hours, what they accept and what they refuse. It shares exactly what its page already shows, and nothing about me." |
-| 4:40–5:00 | Cut to the GitHub repo, the network JSON, the test output | "The network is a public JSON file. Twenty-two tests, and a build check that keeps the manifest and the network in step." |
+| 4:40–5:00 | Cut to the GitHub repo, the network JSON, the test output | "The network is a public JSON file. Twenty-seven tests, and a build check that keeps the manifest and the network in step." |
 
 ## Before you submit
 
