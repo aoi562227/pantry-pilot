@@ -7,15 +7,16 @@
    (Send while a turn is steered), so give both at least 4.5:1 contrast with white.
    --ns-accent also underlines the chat header. */
 #agent-app {
-  --ns-font: system-ui, sans-serif;
-  --ns-bg: #ffffff;
-  --ns-fg: #1f2328;
-  --ns-primary: #2563eb;
-  --ns-accent: #2563eb;
-  --ns-border: #d0d7de;
-  --ns-panelbg: #ffffff;
-  --ns-msgbg: #f6f8fa;
-  --ns-muted: #59636e;
+  --ns-font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, "Apple SD Gothic Neo",
+    "Noto Sans KR", sans-serif;
+  --ns-bg: #fbf7ee;
+  --ns-fg: #23211c;
+  --ns-primary: #1f4d3a;
+  --ns-accent: #9c3b22;
+  --ns-border: #ddd3c0;
+  --ns-panelbg: #fbf7ee;
+  --ns-msgbg: #f3ecdd;
+  --ns-muted: #5d5749;
 }
 
 .assistant-panels {

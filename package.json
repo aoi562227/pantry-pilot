@@ -6,8 +6,8 @@
   "description": "Pantry Pilot — an open agentic website for the kitchen shelf, with a companion Open Fridge partner site.",
   "scripts": {
     "test": "node --test \"tests/*.test.mjs\"",
-    "build": "node tools/build_network.mjs pantry_pilot.hocon --manifest agent-manifest.json \&\& node tools/build_network.mjs donate/open_fridge.hocon --manifest donate/agent-manifest.json",
-    "check": "node tools/build_network.mjs pantry_pilot.hocon --manifest agent-manifest.json --check \&\& node tools/build_network.mjs donate/open_fridge.hocon --manifest donate/agent-manifest.json --check",
+    "build": "node tools/build_network.mjs pantry_pilot.hocon --manifest agent-manifest.json && node tools/build_network.mjs donate/open_fridge.hocon --manifest donate/agent-manifest.json",
+    "check": "node tools/build_network.mjs pantry_pilot.hocon --manifest agent-manifest.json --check && node tools/build_network.mjs donate/open_fridge.hocon --manifest donate/agent-manifest.json --check",
     "serve": "node tools/serve_site.mjs . --port 8080",
     "serve:partner": "node tools/serve_site.mjs donate --port 8081"
   },
