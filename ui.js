@@ -487,6 +487,14 @@ function updateCharts(state) {
     }
   }
 
+  const empty = document.querySelector("#waste-empty");
+  if (empty) {
+    const months = monthlyActivity(App.page?.state?.history || [], state.today);
+    const activity = months.reduce((sum, month) => sum + month.used + month.wasted, 0);
+    empty.classList.toggle("hidden", activity > 0);
+    empty.classList.toggle("flex", activity === 0);
+  }
+
   const note = document.querySelector("#waste-note");
   if (note) {
     const wasted = state.summary.discardedThisMonth;
@@ -589,7 +597,7 @@ async function askAndDiscard(id) {
       </div>
       <dl class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 rounded-xl bg-slate-50 p-3 text-xs">
         <dt class="font-medium text-slate-500">Amount</dt><dd class="text-slate-800">${escapeHtml(item.qty)} ${escapeHtml(item.unit)}</dd>
-        <dt class="font-medium text-slate-500">Eat-by</dt><dd class="text-slate-800">${escapeHtml(item.expires)}</dd>
+        <dt class="font-medium text-slate-500">Eat-by</dt><dd class="text-slate-800">${escapeHtml(item.expiresLabel || item.expires)}</dd>
         <dt class="font-medium text-slate-500">Days left</dt><dd class="text-slate-800">${escapeHtml(item.daysLabel)}</dd>
       </dl>
       <div>
@@ -805,6 +813,10 @@ function briefResult(tool, result) {
   if (tool === "add_item") {
     return `${result.name} added — ${result.qty} ${result.unit}, eat by ${result.expiresLabel}`;
   }
+  if (tool === "open_fridge.get_fridge_info") {
+    const taking = result.fridges.filter((fridge) => fridge.takesBread).length;
+    return `${result.network} answered: ${result.fridges.length} fridges · ${taking} take bread · ${result.actions.join(", ")}`;
+  }
   return "";
 }
 
@@ -862,7 +874,6 @@ async function askConsent(token) {
     </div>`;
   body.append(card);
   scrollTrace();
-  const started = performance.now();
   const answer = await new Promise((resolve) => {
     card.querySelector("[data-allow]").addEventListener("click", () => resolve(true));
     card.querySelector("[data-deny]").addEventListener("click", () => resolve(false));
@@ -871,7 +882,11 @@ async function askConsent(token) {
   card.innerHTML = `<p class="text-[11px] font-medium ${answer ? "text-brand-800" : "text-slate-600"}">${
     answer ? "Allowed. The partner site is being asked." : "Declined. Nothing was sent."
   }</p>`;
-  if (answer) finishStep(node, { consent: "allowed", shared: { item: "Bread", qty: 1, unit: "pack" } }, started);
+  if (answer) {
+    finishStep(node, { consent: "allowed", shared: { item: "Bread", qty: 1, unit: "pack" } }, performance.now());
+  } else {
+    finishStep(node, { consent: "declined", shared: null }, performance.now());
+  }
   return answer;
 }
 
@@ -897,12 +912,13 @@ async function runExpiringDemo(token) {
     detail: "“What can this shelf cook right now?” — maxMinutes 15, almost-recipes included.",
     run: () => App.page.findRecipes({ maxMinutes: 15, includeAlmost: true }),
   });
-  const first = App.page.findRecipes({ maxMinutes: 15 }).cookNow[0];
+  const cookNow = App.page.findRecipes({ maxMinutes: 15 }).cookNow;
+  const safe = cookNow.find((recipe) => recipe.uses.every((use) => use.daysLeft >= 0)) || cookNow[0];
   await runStep(token, {
     kind: "answer",
     title: "An answer the shelf can back up",
-    detail: first
-      ? `“Cook ${first.name} tonight — ${first.minutes} minutes, and it uses ${first.uses.map((use) => use.item).join(", ")}. The bread is already past its date, so take that to Open Fridge rather than the bin.”`
+    detail: safe
+      ? `“Cook ${safe.name} tonight — ${safe.minutes} minutes, and it uses ${safe.uses.map((use) => use.item).join(", ")}. The bread is already past its date, so take that to Open Fridge rather than the bin.”`
       : "“Nothing is complete tonight. The closest is one ingredient short.”",
     pause: 620,
   });
@@ -961,10 +977,14 @@ async function runAddDemo(token) {
         }),
     });
   }
+  const label = (name) => {
+    const item = App.page.state.items.find((entry) => entry.name === name);
+    return item ? App.page.describeItem(item).expiresLabel : "";
+  };
   await runStep(token, {
     kind: "answer",
     title: "Both are on the shelf",
-    detail: `“Added 2 avocados (eat by ${dayIn(5)}) and the oat milk (eat by ${dayIn(10)}). The shelf now holds ${App.page.state.items.length} items.”`,
+    detail: `“Added the avocados${label("Avocados") ? ` (eat by ${label("Avocados")})` : ""} and the oat milk${label("Oat milk") ? ` (eat by ${label("Oat milk")})` : ""}. The shelf now holds ${App.page.state.items.length} items.”`,
     pause: 520,
   });
 

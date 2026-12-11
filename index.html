@@ -98,10 +98,10 @@
           </p>
 
           <div class="mt-6 flex flex-wrap items-center gap-2.5">
-            <a class="btn-primary" href="#copilot" data-scroll-demo>
+            <button class="btn-primary" type="button" data-demo="expiring">
               <i data-lucide="zap" class="h-4 w-4"></i>
               Try the live agent demo
-            </a>
+            </button>
             <button class="btn-ghost" type="button" data-focus-add>
               <i data-lucide="plus" class="h-4 w-4"></i>
               Add what you brought home
@@ -295,8 +295,11 @@
                 <p class="card-sub">The last six months, from your own log.</p>
               </div>
             </div>
-            <div class="h-[130px] px-4 pt-2">
+            <div class="relative h-[130px] px-4 pt-2">
               <canvas id="chart-waste" aria-label="Items eaten and wasted by month" role="img"></canvas>
+              <p id="waste-empty" class="pointer-events-none absolute inset-0 hidden flex-col items-center justify-center px-8 text-center text-[11px] leading-relaxed text-slate-400">
+                No activity logged yet.<br />The live demo adds and uses items, so this fills in.
+              </p>
             </div>
             <p id="waste-note" class="px-5 pb-4 text-xs text-slate-500">
               Nothing thrown away this month — keep it that way.
