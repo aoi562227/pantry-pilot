@@ -86,7 +86,7 @@ function icon(name, className) {
  * @returns {HTMLElement} The card.
  */
 export function fridgeCard(fridge) {
-  const card = el("li", "fridge card group overflow-hidden transition duration-200 hover:-translate-y-0.5 hover:shadow-lift");
+  const card = el("li", "fridge card group flex flex-col overflow-hidden transition duration-200 hover:-translate-y-0.5 hover:shadow-lift");
 
   const top = el(
     "div",
@@ -99,11 +99,11 @@ export function fridgeCard(fridge) {
   );
   badge.append(icon(fridge.indoors ? "home" : "sun", "h-3 w-3"));
   badge.append(document.createTextNode(fridge.indoors ? "indoors" : "outdoors"));
-  const art = el("span", "relative flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-sky-600 shadow-soft");
-  art.append(icon("refrigerator", "h-6 w-6"));
+  const art = el("span", "relative flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-sky-600 shadow-soft ring-1 ring-sky-100");
+  art.append(icon("refrigerator", "h-7 w-7"));
   top.append(glow, art, badge);
 
-  const body = el("div", "p-4");
+  const body = el("div", "flex flex-1 flex-col p-4");
   const name = el("h3", "text-sm font-semibold text-slate-900", fridge.name);
 
   const where = el("p", "mt-1 flex items-start gap-1.5 text-[11px] leading-relaxed text-slate-500");
@@ -122,7 +122,7 @@ export function fridgeCard(fridge) {
 
   const note = el("p", "mt-3 rounded-lg bg-slate-50 px-2 py-1.5 text-[11px] italic leading-relaxed text-slate-500", fridge.note);
 
-  body.append(name, where, when, takesLabel, takes, refusesLabel, refuses, note);
+  body.append(name, where, when, takesLabel, takes, refusesLabel, refuses, el("div", "flex-1"), note);
   card.append(top, body);
   return card;
 }
