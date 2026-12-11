@@ -1,0 +1,18 @@
+{
+  "protocol": "worldwide-agentic-web-link/v1",
+  "exports": [
+    {
+      "network": "open_fridge",
+      "front_man": "fridge_host",
+      "aliases": [
+        "open_fridge",
+        "fridge_host"
+      ],
+      "url": "open_fridge"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

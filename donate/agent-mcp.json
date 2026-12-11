@@ -1,0 +1,7 @@
+{
+  "protocol": "worldwide-agentic-web-agent-mcp/v1",
+  "network": "open_fridge",
+  "front_man": "fridge_host",
+  "available": false,
+  "reason": "This is a static bundle; a public MCP facade requires an application host."
+}

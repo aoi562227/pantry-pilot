@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Open Fridge — Marrow Point community fridges</title>
+    <meta
+      name="description"
+      content="The community fridges of Marrow Point: where they are, when they are open, what they can take, and the rules that keep the food safe."
+    />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%8A%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="../styles.css" />
+    <style>
+      .fridge {
+        border-bottom: 1px dashed var(--line);
+        padding: 0.8rem 0;
+      }
+      .fridge:last-child {
+        border-bottom: 0;
+      }
+      .fridge h3 {
+        font-size: 1.05rem;
+      }
+      .where {
+        color: var(--ink-soft);
+        font-size: 0.85rem;
+        margin: 0.15rem 0 0.4rem;
+      }
+      .refuses {
+        color: var(--tomato);
+      }
+      .note {
+        font-size: 0.85rem;
+        color: var(--ink-soft);
+        margin-bottom: 0;
+      }
+      #rule-list {
+        padding-left: 1.1rem;
+        font-size: 0.9rem;
+      }
+      #rule-list li {
+        margin-bottom: 0.3rem;
+      }
+      .partner-note {
+        font-size: 0.84rem;
+        color: var(--ink-soft);
+      }
+    </style>
+    <link rel="stylesheet" href="../assistant.css" />
+    <script type="module" src="fridge-data.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="wordmark">
+        <span class="mark" aria-hidden="true">🧊</span>
+        <div>
+          <h1>Open Fridge</h1>
+          <p class="tagline">Marrow Point community fridges.</p>
+        </div>
+      </div>
+      <p class="today"><a href="../">← Pantry Pilot</a></p>
+    </header>
+
+    <main>
+      <section class="panel" aria-labelledby="fridge-heading">
+        <h2 id="fridge-heading">Where the fridges are</h2>
+        <p class="panel-note">
+          Three fridges, run by volunteers. Take what you need, leave what you cannot use in time.
+        </p>
+        <ul id="fridge-list" class="pantry-list"></ul>
+      </section>
+
+      <section class="panel" aria-labelledby="rule-heading" style="margin-top: 1.25rem">
+        <h2 id="rule-heading">The rules that keep it safe</h2>
+        <ul id="rule-list"></ul>
+      </section>
+
+      <section class="panel" aria-labelledby="drop-heading" style="margin-top: 1.25rem">
+        <h2 id="drop-heading">Dropping food off</h2>
+        <p id="drop-off-note"></p>
+        <p class="partner-note">
+          This page is the Open Fridge partner site of Pantry Pilot. Its agent network is published at
+          <code>agent-manifest.json</code>, so another agentic website can ask what the fridges accept and when they are
+          open. It answers from this page's data and shares nothing about the person asking.
+        </p>
+      </section>
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask Open Fridge</h2>
+        <p>Which fridge is open, what it takes, and how dropping food off works. It answers from this page's list.</p>
+        <p class="assistant-note">
+          Your messages and this page's data go to the LLM provider you choose in the settings below.
+        </p>
+        <p id="assistant-status" role="status">
+          Connecting the assistant… If this message stays, the assistant could not load. The list above still works.
+        </p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Open Fridge · Marrow Point · a partner site of Pantry Pilot</p>
+    </footer>
+  </body>
+</html>

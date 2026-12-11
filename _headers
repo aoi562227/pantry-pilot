@@ -1,0 +1,31 @@
+# Headers for hosts that read a _headers file (Netlify and compatible).
+# GitHub Pages sends Access-Control-Allow-Origin: * on every file already.
+/agent-manifest.json
+  Access-Control-Allow-Origin: *
+/pantry_pilot.network.json
+  Access-Control-Allow-Origin: *
+/links.json
+  Access-Control-Allow-Origin: *
+/agent-mcp.json
+  Access-Control-Allow-Origin: *
+/.well-known/worldwide-agentic-web.json
+  Access-Control-Allow-Origin: *
+/.well-known/worldwide-agentic-web-agent.json
+  Access-Control-Allow-Origin: *
+/runtime/sandbox-worker.js
+  Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'
+
+/donate/agent-manifest.json
+  Access-Control-Allow-Origin: *
+/donate/open_fridge.network.json
+  Access-Control-Allow-Origin: *
+/donate/links.json
+  Access-Control-Allow-Origin: *
+/donate/agent-mcp.json
+  Access-Control-Allow-Origin: *
+/donate/.well-known/worldwide-agentic-web.json
+  Access-Control-Allow-Origin: *
+/donate/.well-known/worldwide-agentic-web-agent.json
+  Access-Control-Allow-Origin: *
+/donate/runtime/sandbox-worker.js
+  Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'

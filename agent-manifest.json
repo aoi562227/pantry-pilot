@@ -1,0 +1,85 @@
+{
+  "brand": "Pantry Pilot Assistant",
+  "networks": [
+    {
+      "name": "pantry_pilot",
+      "front_man": "kitchen_concierge",
+      "hocon": "./pantry_pilot.network.json",
+      "description": "Reads the shelf, fridge and freezer, says what is about to turn, plans a meal from what is there, and records what was added, eaten or thrown away.",
+      "tags": [
+        "agentified-website",
+        "food-waste",
+        "kitchen"
+      ],
+      "sample_queries": [
+        "What's about to turn in my kitchen?",
+        "What can I cook tonight without going shopping?",
+        "I brought home two bags of spinach today and it should be eaten by Friday.",
+        "I used one bag of spinach for lunch.",
+        "The yogurt has gone off — throw it away.",
+        "Where can I take the rest of the bread before it goes stale?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://aoi562227.github.io"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the Open Fridge partner site after the visitor agrees, plus page-local actions."
+  },
+  "agent_mcp": {
+    "protocol": "worldwide-agentic-web-agent-mcp/v1",
+    "network": "pantry_pilot",
+    "front_man": "kitchen_concierge",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1f4d3a"
+  },
+  "linking": {
+    "protocol": "worldwide-agentic-web-link/v1",
+    "exports": [
+      {
+        "network": "pantry_pilot",
+        "front_man": "kitchen_concierge",
+        "aliases": [
+          "pantry_pilot",
+          "kitchen_concierge"
+        ],
+        "url": "pantry_pilot"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_pantry_state",
+      "find_recipes",
+      "add_item",
+      "consume_item",
+      "discard_item"
+    ]
+  }
+}

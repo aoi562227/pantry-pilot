@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "pantry_pilot"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

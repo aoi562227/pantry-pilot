@@ -1,0 +1,18 @@
+{
+  "protocol": "worldwide-agentic-web-link/v1",
+  "exports": [
+    {
+      "network": "pantry_pilot",
+      "front_man": "kitchen_concierge",
+      "aliases": [
+        "pantry_pilot",
+        "kitchen_concierge"
+      ],
+      "url": "pantry_pilot"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

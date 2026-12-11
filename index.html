@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pantry Pilot — cook it before it turns</title>
+    <meta
+      name="description"
+      content="Pantry Pilot keeps the shelf, the fridge and the freezer in one list, watches what is about to turn, and answers questions about it with an agent that runs in your own browser."
+    />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A5%AC%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="assistant.css" />
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#shelf">Skip to the shelf</a>
+    <header class="masthead">
+      <div class="wordmark">
+        <span class="mark" aria-hidden="true">🥬</span>
+        <div>
+          <h1>Pantry Pilot</h1>
+          <p class="tagline">Cook it before it turns.</p>
+        </div>
+      </div>
+      <p class="today">Today is <strong id="today-label">…</strong></p>
+    </header>
+
+    <main>
+      <section class="stats" aria-label="This week">
+        <div class="stat">
+          <span class="stat-number" id="stat-items">0</span>
+          <span class="stat-label">on the shelf</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number" id="stat-soon">0</span>
+          <span class="stat-label">to use soon</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number" id="stat-wasted">0</span>
+          <span class="stat-label">thrown away this month</span>
+        </div>
+      </section>
+
+      <div class="columns">
+        <section class="panel shelf" id="shelf" aria-labelledby="shelf-heading">
+          <h2 id="shelf-heading">The shelf</h2>
+          <p class="panel-note">Everything in the fridge, the freezer, the pantry and on the counter. Soonest first.</p>
+          <ul id="pantry-list" class="pantry-list"></ul>
+          <p id="add-message" class="add-message" role="status"></p>
+        </section>
+
+        <aside class="side">
+          <section class="panel" aria-labelledby="soon-heading">
+            <h2 id="soon-heading">Use it soon</h2>
+            <ul id="soon-list" class="soon-list"></ul>
+          </section>
+
+          <section class="panel" aria-labelledby="add-heading">
+            <h2 id="add-heading">Brought something home?</h2>
+            <form id="add-form" class="add-form" novalidate>
+              <label for="item-name">What</label>
+              <input id="item-name" name="name" type="text" maxlength="60" placeholder="Spinach" required />
+
+              <div class="pair">
+                <div>
+                  <label for="item-qty">How much</label>
+                  <input id="item-qty" name="qty" type="number" min="0.1" max="999" step="0.1" value="1" required />
+                </div>
+                <div>
+                  <label for="item-unit">Unit</label>
+                  <select id="item-unit" name="unit">
+                    <option value="pcs">pcs</option>
+                    <option value="bag">bag</option>
+                    <option value="box">box</option>
+                    <option value="pack">pack</option>
+                    <option value="bottle">bottle</option>
+                    <option value="can">can</option>
+                    <option value="bunch">bunch</option>
+                    <option value="kg">kg</option>
+                    <option value="g">g</option>
+                    <option value="l">l</option>
+                    <option value="ml">ml</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="pair">
+                <div>
+                  <label for="item-category">Kind</label>
+                  <select id="item-category" name="category">
+                    <option value="produce">produce</option>
+                    <option value="dairy">dairy</option>
+                    <option value="protein">protein</option>
+                    <option value="grain">grain</option>
+                    <option value="pantry">pantry</option>
+                    <option value="bakery">bakery</option>
+                    <option value="drinks">drinks</option>
+                    <option value="leftovers">leftovers</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="item-location">Where</label>
+                  <select id="item-location" name="location">
+                    <option value="fridge">fridge</option>
+                    <option value="freezer">freezer</option>
+                    <option value="pantry">pantry</option>
+                    <option value="counter">counter</option>
+                  </select>
+                </div>
+              </div>
+
+              <label for="item-expires">Eat by</label>
+              <input id="item-expires" name="expires" type="date" required />
+
+              <button type="submit">Put it on the shelf</button>
+            </form>
+          </section>
+
+          <section class="panel" aria-labelledby="cook-heading">
+            <h2 id="cook-heading">Cook from the shelf</h2>
+            <p class="panel-note">Recipes whose ingredients are all in the house right now.</p>
+            <ul id="recipe-list" class="recipe-list"></ul>
+          </section>
+
+          <section class="panel" aria-labelledby="waste-heading">
+            <h2 id="waste-heading">Waste log</h2>
+            <p class="panel-note">Every throw-away is written here and cannot be edited. It is how the month is counted.</p>
+            <ul id="waste-list" class="waste-list"></ul>
+          </section>
+
+          <section class="panel donate" aria-labelledby="donate-heading">
+            <h2 id="donate-heading">Too much to eat in time?</h2>
+            <p>
+              The <a id="donation-link" href="donate/">Open Fridge partner page</a> lists community fridges near the
+              market, when they take deliveries and what they can accept. Take surplus there before it turns.
+            </p>
+            <p class="panel-note" id="storage-tip">
+              Keep leafy greens dry and wrapped; move ripe fruit away from vegetables; freeze bread the day you buy it.
+            </p>
+          </section>
+        </aside>
+      </div>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask Pantry Pilot</h2>
+        <p>
+          Ask what is about to turn, what you can cook tonight, or tell it what you brought home, used up or threw
+          away. It reads the same shelf you see and changes nothing without saying so.
+        </p>
+        <p class="assistant-note">
+          Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm
+          anything that cannot be undone before it happens.
+        </p>
+        <p id="assistant-status" role="status">
+          Connecting the assistant… If this message stays, the assistant could not load. You can still use the page
+          directly.
+        </p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+
+      <section class="about" aria-labelledby="about-heading">
+        <h2 id="about-heading">About this site</h2>
+        <p>
+          Pantry Pilot is an open agentic website: its agent network is a public JSON file, its runtime runs in your
+          browser, and the model calls use the key you supply. Nothing about the shelf is sent to this site's host.
+        </p>
+        <p>
+          What it does not do: order groceries, take payment, arrange a delivery, send reminders, scan barcodes, or
+          reach another visitor's pantry.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <p>Pantry Pilot · a small kitchen tool · the starter pantry is a sample you can clear</p>
+    </footer>
+  </body>
+</html>

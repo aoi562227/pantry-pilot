@@ -1,0 +1,481 @@
+/* Pantry Pilot — a kitchen shelf, not a dashboard: paper, enamel, and a little chalk. */
+:root {
+  --paper: #fbf7ee;
+  --paper-deep: #f3ecdd;
+  --ink: #23211c;
+  --ink-soft: #5d5749;
+  --line: #ddd3c0;
+  --green: #1f4d3a;
+  --green-soft: #e4eee5;
+  --tomato: #b8462a;
+  --tomato-soft: #f8e5de;
+  --amber: #a4691a;
+  --amber-soft: #faedd4;
+  --shadow: 0 1px 0 rgba(35, 33, 28, 0.04), 0 8px 24px -18px rgba(35, 33, 28, 0.5);
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, "Apple SD Gothic Neo",
+    "Noto Sans KR", sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #1b1a17;
+    --paper-deep: #232019;
+    --ink: #f1ece0;
+    --ink-soft: #b4ac9c;
+    --line: #3b352b;
+    --green: #8fc7a8;
+    --green-soft: #26332c;
+    --tomato: #e1866b;
+    --tomato-soft: #3a2721;
+    --amber: #dfb067;
+    --amber-soft: #332a1c;
+    --shadow: 0 1px 0 rgba(0, 0, 0, 0.2), 0 10px 30px -20px rgba(0, 0, 0, 0.9);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(1200px 500px at 80% -10%, rgba(184, 70, 42, 0.07), transparent 60%),
+    radial-gradient(900px 500px at -10% 10%, rgba(31, 77, 58, 0.08), transparent 55%),
+    var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--serif);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+p {
+  margin: 0 0 0.75rem;
+}
+
+a {
+  color: var(--green);
+  text-underline-offset: 2px;
+}
+
+.skip {
+  position: absolute;
+  left: -999px;
+}
+
+.skip:focus {
+  left: 1rem;
+  top: 1rem;
+  background: var(--paper);
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  z-index: 5;
+}
+
+.masthead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.wordmark {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.mark {
+  font-size: 2rem;
+  line-height: 1;
+  filter: saturate(0.9);
+}
+
+.masthead h1 {
+  font-size: clamp(1.7rem, 4vw, 2.4rem);
+}
+
+.tagline {
+  margin: 0.15rem 0 0;
+  color: var(--ink-soft);
+  font-family: var(--serif);
+  font-style: italic;
+}
+
+.today {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.today strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.stat {
+  background: var(--paper-deep);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 0.9rem 1rem;
+  box-shadow: var(--shadow);
+}
+
+.stat-number {
+  display: block;
+  font-family: var(--serif);
+  font-size: 1.9rem;
+  line-height: 1.1;
+}
+
+.stat-label {
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+  text-transform: lowercase;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+@media (max-width: 820px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.side {
+  display: grid;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.panel {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 1.1rem 1.15rem;
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
+
+.panel h2 {
+  font-size: 1.15rem;
+  margin-bottom: 0.35rem;
+}
+
+.panel-note {
+  color: var(--ink-soft);
+  font-size: 0.84rem;
+  margin-bottom: 0.75rem;
+}
+
+.pantry-list,
+.soon-list,
+.waste-list,
+.recipe-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) auto auto auto;
+  grid-template-areas:
+    "name amount when place"
+    "name actions actions actions";
+  gap: 0.25rem 0.75rem;
+  align-items: center;
+  padding: 0.6rem 0;
+  border-bottom: 1px dashed var(--line);
+}
+
+.item:last-child {
+  border-bottom: 0;
+}
+
+.item-name {
+  grid-area: name;
+  font-weight: 600;
+}
+
+.item-amount {
+  grid-area: amount;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.9rem;
+}
+
+.item-when {
+  grid-area: when;
+  font-size: 0.78rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.item-place {
+  grid-area: place;
+  color: var(--ink-soft);
+  font-size: 0.75rem;
+  text-align: right;
+}
+
+.item-actions {
+  grid-area: actions;
+  display: flex;
+  gap: 0.4rem;
+}
+
+.item-actions button {
+  font-size: 0.75rem;
+  padding: 0.15rem 0.55rem;
+}
+
+.status-fresh {
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+.status-soon {
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+
+.status-today {
+  background: var(--tomato-soft);
+  color: var(--tomato);
+}
+
+.status-expired {
+  background: var(--tomato);
+  color: #fff;
+}
+
+.item-expired .item-name {
+  color: var(--tomato);
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: 1px solid var(--green);
+  background: var(--green);
+  color: #fff;
+  border-radius: 999px;
+  padding: 0.45rem 0.95rem;
+}
+
+button.ghost {
+  background: transparent;
+  color: var(--ink-soft);
+  border-color: var(--line);
+}
+
+button:hover {
+  filter: brightness(1.06);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--tomato);
+  outline-offset: 2px;
+}
+
+.add-form {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.add-form label {
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  text-transform: lowercase;
+  display: block;
+  margin-bottom: 0.15rem;
+}
+
+.add-form input,
+.add-form select {
+  width: 100%;
+  font: inherit;
+  font-size: 0.92rem;
+  padding: 0.42rem 0.55rem;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--paper-deep);
+  color: var(--ink);
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem;
+}
+
+.add-form button {
+  margin-top: 0.35rem;
+  justify-self: start;
+}
+
+.add-message {
+  min-height: 1.2rem;
+  margin: 0.5rem 0 0;
+  font-size: 0.84rem;
+  color: var(--green);
+}
+
+.add-message:empty {
+  min-height: 0;
+}
+
+.soon-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.35rem 0;
+  border-bottom: 1px dashed var(--line);
+  font-size: 0.9rem;
+}
+
+.soon-row:last-child {
+  border-bottom: 0;
+}
+
+.soon-expired {
+  color: var(--tomato);
+}
+
+.soon-today {
+  color: var(--tomato);
+}
+
+.soon-soon {
+  color: var(--amber);
+}
+
+.recipe {
+  padding: 0.45rem 0;
+  border-bottom: 1px dashed var(--line);
+  font-size: 0.9rem;
+}
+
+.recipe:last-child {
+  border-bottom: 0;
+}
+
+.recipe strong {
+  font-family: var(--serif);
+  font-size: 0.98rem;
+}
+
+.uses-soon {
+  color: var(--tomato);
+  font-style: normal;
+  font-size: 0.8rem;
+}
+
+.waste-list li {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  padding: 0.25rem 0;
+  border-bottom: 1px dashed var(--line);
+}
+
+.waste-list li:last-child {
+  border-bottom: 0;
+}
+
+.empty {
+  color: var(--ink-soft);
+  font-style: italic;
+  font-size: 0.9rem;
+}
+
+.donate p:last-child {
+  margin-bottom: 0;
+}
+
+.assistant {
+  margin-top: 1.75rem;
+  background: var(--paper-deep);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 1.25rem;
+  box-shadow: var(--shadow);
+}
+
+.assistant h2 {
+  font-size: 1.3rem;
+  margin-bottom: 0.4rem;
+}
+
+.assistant-note {
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+
+.about {
+  margin-top: 1.75rem;
+  padding: 0 0.25rem;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.about h2 {
+  font-size: 1.1rem;
+  color: var(--ink);
+  margin-bottom: 0.4rem;
+}
+
+footer {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 1rem 1.25rem 2.5rem;
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+  border-top: 1px solid var(--line);
+}
+
+footer p {
+  margin: 0;
+}

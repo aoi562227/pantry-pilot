@@ -1,0 +1,7 @@
+{
+  "protocol": "worldwide-agentic-web-agent-mcp/v1",
+  "network": "pantry_pilot",
+  "front_man": "kitchen_concierge",
+  "available": false,
+  "reason": "This is a static bundle; a public MCP facade requires an application host."
+}
