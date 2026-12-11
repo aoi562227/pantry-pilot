@@ -330,6 +330,7 @@ export class PantryPage {
     this.now = options.now || (() => new Date());
     this.state = this.load();
     this.messages = { add: "" };
+    this.lastAction = null;
   }
 
   /** Icons by food kind, for the row and the list. */
@@ -653,6 +654,7 @@ export class PantryPage {
     };
     this.state.items.push(item);
     this.record("added", item);
+    this.lastAction = "add";
     this.bump();
     this.render();
     return {
@@ -687,6 +689,7 @@ export class PantryPage {
     }
     item.qty = Math.round((item.qty - qtyNumber) * 1000) / 1000;
     this.record("used", item, qtyNumber);
+    this.lastAction = "consume";
     let removed = false;
     if (item.qty <= 0) {
       this.state.items = this.state.items.filter((entry) => entry.id !== item.id);
@@ -773,6 +776,7 @@ export class PantryPage {
     };
     this.state.waste.push(entry);
     this.record("wasted", item, qtyNumber);
+    this.lastAction = "discard";
     item.qty = Math.round((item.qty - qtyNumber) * 1000) / 1000;
     let removed = false;
     if (item.qty <= 0) {
@@ -969,7 +973,7 @@ export class PantryPage {
     // ui.js draws the charts, filters and counters from this one event, so the page and
     // those views never disagree with the shelf.
     if (typeof window !== "undefined" && typeof window.dispatchEvent === "function") {
-      window.dispatchEvent(new window.CustomEvent("pantry:render", { detail: state }));
+      window.dispatchEvent(new window.CustomEvent("pantry:render", { detail: { ...state, action: this.lastAction } }));
     }
   }
 
@@ -1115,8 +1119,13 @@ export class PantryPage {
    * @returns {object} The receipt.
    */
   resetSample() {
+    const kept = Array.isArray(this.state.waste) ? this.state.waste : [];
+    const history = Array.isArray(this.state.history) ? this.state.history.slice(-200) : [];
     this.state = starterState(this.today());
+    this.state.waste = kept;
+    this.state.history = history;
     this.state.version = 1;
+    this.lastAction = "reset";
     this.save(this.state);
     this.messages.add = "The sample shelf is back.";
     this.render();

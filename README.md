@@ -29,7 +29,7 @@ Everything here follows the [Minimum Viable Specification for a Worldwide Agenti
 | `bridge/` | The action bridge other agent sites load (this site shares no page actions with other sites). |
 | `donate/` | **Open Fridge**: the partner agent site — page, its own network (`open_fridge`), its own bridge that shares one public read. |
 | `runtime/` | The reference nsdeploy browser runtime (Apache-2.0), copied unchanged. |
-| `tests/` | 37 Node tests: page rules, action registry, published bundle, partner bundle, the runtime's own validation, the view helpers and the compiled assets, and a real DOM render of `index.html`. |
+| `tests/` | 38 Node tests: page rules, action registry, published bundle, partner bundle, the runtime's own validation, the view helpers and the compiled assets, and a real DOM render of `index.html`. |
 | `tools/` | The official `build_network.mjs` validator and `serve_site.mjs` (CORS for public files) from the agentify-website skill, plus `vendor_assets.mjs`, which copies the libraries into `vendor/`. |
 
 ## The interface
@@ -131,7 +131,7 @@ npm run css          # rebuild tailwind.css after changing markup
 npm run vendor       # re-copy the vendored libraries after bumping them
 ```
 
-What the 37 tests cover:
+What the 38 tests cover:
 
 - the starter shelf, expiry maths (today, tomorrow, yesterday), and that the state reader copies its data;
 - every refusal of `add_item`, `consume_item` and `discard_item` — and that a refusal changes nothing;

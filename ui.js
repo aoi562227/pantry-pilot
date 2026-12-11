@@ -1272,10 +1272,9 @@ function wire() {
     drawIcons();
 
     const ids = new Set(state.pantry.map((item) => item.id));
-    if (ui.previous) {
+    if (ui.previous && state.action === "consume") {
       const removed = [...ui.previous.ids].filter((id) => !ids.has(id));
-      const wasted = state.summary.discardedThisMonth > ui.previous.wasted;
-      if (removed.length && !wasted) {
+      if (removed.length) {
         cheer({ count: 65, spread: 58, y: 0.72 });
         toast("Finished — eaten, not binned. That is one item out of the waste log.", "ok");
       }

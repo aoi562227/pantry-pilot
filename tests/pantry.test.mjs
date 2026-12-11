@@ -415,3 +415,17 @@ test("the starter state is what a new visitor sees, and it is saved once", () =>
   assert.equal(first.state.createdAt, second.state.createdAt);
   assert.equal(second.state.version, 1, "a reload does not reset the shelf");
 });
+
+test("the sample shelf can be put back, and the waste log survives it", () => {
+  const page = pageWith([item({ id: "milk", qty: 1 })]);
+  const done = page.discardItem({ itemId: "milk", qty: 1, reason: "sour", expectedVersion: 2 });
+  assert.equal(done.ok, true);
+  const logged = page.state.waste.length;
+  const result = page.resetSample();
+  assert.equal(result.ok, true);
+  assert.equal(result.count, 12, "the starter shelf is back");
+  assert.equal(page.state.version, 1);
+  assert.equal(page.state.waste.length, logged, "the log is never cleared by a reset");
+  assert.equal(page.state.items.some((entry) => entry.name === "Milk"), true, "the sample milk is back on the shelf");
+  assert.equal(page.lastAction, "reset", "the view can tell a reset from an eaten item");
+});
