@@ -6,95 +6,165 @@
     <title>Open Fridge — Marrow Point community fridges</title>
     <meta
       name="description"
-      content="The community fridges of Marrow Point: where they are, when they are open, what they can take, and the rules that keep the food safe."
+      content="The community fridges of Marrow Point: where they are, when they are open, what they can take, and the rules that keep the food safe. A partner agent site of Pantry Pilot."
     />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%8A%3C/text%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../tailwind.css" />
     <link rel="stylesheet" href="../styles.css" />
-    <style>
-      .fridge {
-        border-bottom: 1px dashed var(--line);
-        padding: 0.8rem 0;
-      }
-      .fridge:last-child {
-        border-bottom: 0;
-      }
-      .fridge h3 {
-        font-size: 1.05rem;
-      }
-      .where {
-        color: var(--ink-soft);
-        font-size: 0.85rem;
-        margin: 0.15rem 0 0.4rem;
-      }
-      .refuses {
-        color: var(--tomato);
-      }
-      .note {
-        font-size: 0.85rem;
-        color: var(--ink-soft);
-        margin-bottom: 0;
-      }
-      #rule-list {
-        padding-left: 1.1rem;
-        font-size: 0.9rem;
-      }
-      #rule-list li {
-        margin-bottom: 0.3rem;
-      }
-      .partner-note {
-        font-size: 0.84rem;
-        color: var(--ink-soft);
-      }
-    </style>
     <link rel="stylesheet" href="../assistant.css" />
     <script type="module" src="fridge-data.js"></script>
     <script type="module" src="site.js"></script>
   </head>
-  <body>
-    <header class="masthead">
-      <div class="wordmark">
-        <span class="mark" aria-hidden="true">🧊</span>
-        <div>
-          <h1>Open Fridge</h1>
-          <p class="tagline">Marrow Point community fridges.</p>
-        </div>
+  <body class="min-h-screen bg-slate-50 font-sans text-slate-800 antialiased">
+    <div class="bg-aurora pointer-events-none fixed inset-x-0 top-0 -z-10 h-[420px]"></div>
+
+    <header class="sticky top-0 z-40 border-b border-slate-200/70 bg-white/85 backdrop-blur-xl">
+      <div class="mx-auto flex h-16 max-w-[1200px] items-center gap-3 px-4 sm:px-6 lg:px-8">
+        <a class="flex items-center gap-2.5" href="../">
+          <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-sky-500 to-indigo-600 text-white shadow-soft">
+            <i data-lucide="snowflake" class="h-5 w-5"></i>
+          </span>
+          <span class="leading-tight">
+            <span class="block text-[15px] font-bold tracking-tight text-slate-900">Open Fridge</span>
+            <span class="block text-[11px] font-medium text-slate-500">Marrow Point community fridges</span>
+          </span>
+        </a>
+        <nav class="ml-auto flex items-center gap-2">
+          <a class="nav-link hidden sm:inline-flex" href="#fridges">Fridges</a>
+          <a class="nav-link hidden sm:inline-flex" href="#rules">Rules</a>
+          <a class="btn-ghost !px-3 !py-1.5 text-xs" href="../">
+            <i data-lucide="arrow-left" class="h-3.5 w-3.5"></i>
+            Pantry Pilot
+          </a>
+        </nav>
       </div>
-      <p class="today"><a href="../">← Pantry Pilot</a></p>
     </header>
 
-    <main>
-      <section class="panel" aria-labelledby="fridge-heading">
-        <h2 id="fridge-heading">Where the fridges are</h2>
-        <p class="panel-note">
-          Three fridges, run by volunteers. Take what you need, leave what you cannot use in time.
+    <main class="mx-auto max-w-[1200px] px-4 pb-20 pt-10 sm:px-6 lg:px-8">
+      <section aria-labelledby="hero-heading">
+        <p class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/70 px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-slate-500 shadow-sm">
+          <i data-lucide="heart-handshake" class="h-3.5 w-3.5 text-rose-500"></i>
+          Partner site · agent network <code class="font-mono normal-case tracking-normal">open_fridge</code>
         </p>
-        <ul id="fridge-list" class="pantry-list"></ul>
+        <h1 id="hero-heading" class="mt-4 max-w-2xl text-4xl font-extrabold leading-[1.1] tracking-tight text-slate-900">
+          Take what you need.<br class="hidden sm:block" />
+          <span class="bg-gradient-to-br from-sky-700 via-teal-600 to-emerald-500 bg-clip-text text-transparent">Leave what you cannot use in time.</span>
+        </h1>
+        <p class="mt-4 max-w-2xl text-[15px] leading-relaxed text-slate-600">
+          Three fridges, run by volunteers in Marrow Point. No booking, no pickup, no forms: drop food in during
+          opening hours and take what you need. Pantry Pilot’s agent can ask this page what the fridges accept — after
+          you agree to the contact.
+        </p>
+
+        <dl class="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <div class="kpi kpi-amber">
+            <dt class="text-[11px] font-semibold uppercase tracking-wide text-amber-700">Fridges</dt>
+            <dd class="mt-1 text-2xl font-bold tabular-nums text-slate-900">3</dd>
+            <p class="text-[11px] text-slate-500">all volunteer-run</p>
+          </div>
+          <div class="kpi kpi-emerald">
+            <dt class="text-[11px] font-semibold uppercase tracking-wide text-brand-700">Days covered</dt>
+            <dd class="mt-1 text-2xl font-bold text-slate-900">7</dd>
+            <p class="text-[11px] text-slate-500">one is open every day</p>
+          </div>
+          <div class="kpi kpi-slate">
+            <dt class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Per drop</dt>
+            <dd class="mt-1 text-2xl font-bold text-slate-900">2 kg</dd>
+            <p class="text-[11px] text-slate-500">so there is enough for everyone</p>
+          </div>
+          <div class="kpi kpi-rose">
+            <dt class="text-[11px] font-semibold uppercase tracking-wide text-rose-700">Booking</dt>
+            <dd class="mt-1 text-2xl font-bold text-slate-900">None</dd>
+            <p class="text-[11px] text-slate-500">walk in, that is all</p>
+          </div>
+        </dl>
       </section>
 
-      <section class="panel" aria-labelledby="rule-heading" style="margin-top: 1.25rem">
-        <h2 id="rule-heading">The rules that keep it safe</h2>
-        <ul id="rule-list"></ul>
+      <section id="fridges" class="mt-10" aria-labelledby="fridge-heading">
+        <div class="flex items-end justify-between gap-4">
+          <div>
+            <h2 id="fridge-heading" class="text-xl font-bold tracking-tight text-slate-900">Where the fridges are</h2>
+            <p class="mt-1 text-sm text-slate-600">Three fridges, different hours, different appetites.</p>
+          </div>
+          <span class="hidden items-center gap-1.5 text-[11px] text-slate-500 sm:flex">
+            <i data-lucide="map-pin" class="h-3.5 w-3.5"></i>
+            Marrow Point
+          </span>
+        </div>
+        <ul id="fridge-list" class="mt-4 grid gap-4 md:grid-cols-3"></ul>
       </section>
 
-      <section class="panel" aria-labelledby="drop-heading" style="margin-top: 1.25rem">
-        <h2 id="drop-heading">Dropping food off</h2>
-        <p id="drop-off-note"></p>
-        <p class="partner-note">
-          This page is the Open Fridge partner site of Pantry Pilot. Its agent network is published at
-          <code>agent-manifest.json</code>, so another agentic website can ask what the fridges accept and when they are
-          open. It answers from this page's data and shares nothing about the person asking.
-        </p>
+      <section class="mt-10 grid gap-5 lg:grid-cols-12" aria-label="How a drop-off works and the rules">
+        <section class="card lg:col-span-7" aria-labelledby="rule-heading">
+          <div class="card-head">
+            <div>
+              <h2 id="rule-heading" class="card-title text-base">
+                <i data-lucide="shield-check"></i>
+                The rules that keep it safe
+              </h2>
+              <p class="card-sub">Every fridge follows them. Volunteers check once a day.</p>
+            </div>
+          </div>
+          <ul id="rule-list" class="divide-y divide-slate-100"></ul>
+        </section>
+
+        <section class="card lg:col-span-5" aria-labelledby="drop-heading">
+          <div class="card-head">
+            <div>
+              <h2 id="drop-heading" class="card-title text-base">
+                <i data-lucide="package-open"></i>
+                Dropping food off
+              </h2>
+              <p class="card-sub">Three steps, none of them a form.</p>
+            </div>
+          </div>
+          <div class="p-5">
+            <ol class="space-y-3">
+              <li class="flex gap-3">
+                <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-50 text-[11px] font-bold text-brand-700">1</span>
+                <p class="text-sm text-slate-700"><strong class="font-semibold">Check the fridge’s own list.</strong> Each one takes different food — the cards above say what.</p>
+              </li>
+              <li class="flex gap-3">
+                <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-50 text-[11px] font-bold text-brand-700">2</span>
+                <p class="text-sm text-slate-700"><strong class="font-semibold">Label it, seal it, date it.</strong> Two kilograms at most, nothing opened or past its date.</p>
+              </li>
+              <li class="flex gap-3">
+                <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-50 text-[11px] font-bold text-brand-700">3</span>
+                <p class="text-sm text-slate-700"><strong class="font-semibold">Put it in during opening hours.</strong> No booking, no pickup, no delivery.</p>
+              </li>
+            </ol>
+            <p id="drop-off-note" class="mt-4 rounded-xl bg-slate-50 px-3 py-2.5 text-xs leading-relaxed text-slate-600"></p>
+            <p class="mt-3 text-[11px] leading-relaxed text-slate-400">
+              This page is the partner site of Pantry Pilot. Its agent network is published at
+              <code class="rounded bg-slate-100 px-1 py-0.5 font-mono text-[10px] text-slate-600">agent-manifest.json</code>, so another agentic site can ask what the
+              fridges accept and when they are open. It answers from this page’s data and shares nothing about the
+              person asking.
+            </p>
+          </div>
+        </section>
       </section>
-      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
-        <h2 id="assistant-heading">Ask Open Fridge</h2>
-        <p>Which fridge is open, what it takes, and how dropping food off works. It answers from this page's list.</p>
-        <p class="assistant-note">
-          Your messages and this page's data go to the LLM provider you choose in the settings below.
-        </p>
-        <p id="assistant-status" role="status">
+
+      <section id="assistant" class="card mt-5 overflow-hidden" aria-labelledby="assistant-heading">
+        <div class="card-head">
+          <div>
+            <h2 id="assistant-heading" class="card-title text-base">
+              <i data-lucide="bot"></i>
+              Ask Open Fridge
+            </h2>
+            <p class="card-sub">Which fridge is open, what it takes, and how dropping food off works.</p>
+          </div>
+          <a class="chip-slate" href="../">back to Pantry Pilot</a>
+        </div>
+        <p id="assistant-status" role="status" class="mx-4 mt-4 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-600">
           Connecting the assistant… If this message stays, the assistant could not load. The list above still works.
         </p>
-        <div id="agent-app">
+        <div id="agent-app" class="p-4">
           <div data-ns-slot="header"></div>
           <div class="assistant-panels">
             <div data-ns-slot="chat"></div>
@@ -105,8 +175,17 @@
       </section>
     </main>
 
-    <footer>
-      <p>Open Fridge · Marrow Point · a partner site of Pantry Pilot</p>
+    <footer class="border-t border-slate-200/70 bg-white/70">
+      <div class="mx-auto flex max-w-[1200px] flex-col gap-2 px-4 py-8 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+        <p><strong class="font-semibold text-slate-700">Open Fridge</strong> · Marrow Point · a partner site of Pantry Pilot</p>
+        <nav class="flex gap-4" aria-label="Elsewhere">
+          <a class="hover:text-slate-800" href="agent-manifest.json">agent-manifest.json</a>
+          <a class="hover:text-slate-800" href="open_fridge.network.json">open_fridge.network.json</a>
+          <a class="hover:text-slate-800" href="../">Pantry Pilot</a>
+        </nav>
+      </div>
     </footer>
+
+    <script src="../vendor/lucide.min.js"></script>
   </body>
 </html>

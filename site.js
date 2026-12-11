@@ -47,10 +47,22 @@ export class AssistantMount {
       booted.engine.onConsent = AssistantMount.consent;
       const needsKey = AssistantMount.needsKey(booted.engine);
       status.textContent = needsKey
-        ? "Assistant needs your AI provider key. Add it in AI model settings below."
+        ? "No model key yet. The live demo beside this panel runs without one. To talk to the real agent, open ⚙ AI model settings."
         : "Assistant connected to this page.";
+      status.className = needsKey
+        ? "mx-4 mt-4 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900"
+        : "mx-4 mt-4 rounded-xl border border-brand-200 bg-brand-50 px-3 py-2 text-xs text-brand-900";
       if (!needsKey) {
         AssistantMount.greet();
+      }
+      // The runtime opens its settings panel when it has no key. The page keeps the key
+      // panel available but collapsed: the live demo is the first thing a visitor meets.
+      const settings = document.querySelector("#agent-app details.ns-settings");
+      if (settings) settings.removeAttribute("open");
+      // ui.js reads this to say whether the real agent is available.
+      if (typeof window !== "undefined") {
+        window.pantryAssistant = { engine: booted.engine, needsKey };
+        window.dispatchEvent(new window.CustomEvent("pantry:assistant", { detail: { needsKey } }));
       }
       return booted.engine;
     } catch (error) {

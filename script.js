@@ -295,8 +295,24 @@ export function starterState(today) {
       item("Bread", 1, "pack", -1, "counter", "Probably stale"),
     ],
     waste: [],
+    history: [],
     createdAt: today,
   };
+}
+
+/**
+ * An icon placeholder for Lucide to replace, with the classes the finished SVG keeps.
+ *
+ * @param {string} name - The Lucide icon name, such as "carrot".
+ * @param {string} [className] - Size and colour classes.
+ * @returns {HTMLElement} The placeholder element.
+ */
+function icon(name, className = "h-4 w-4") {
+  const node = document.createElement("i");
+  node.setAttribute("data-lucide", name);
+  node.setAttribute("aria-hidden", "true");
+  node.className = className;
+  return node;
 }
 
 /**
@@ -313,6 +329,47 @@ export class PantryPage {
     this.now = options.now || (() => new Date());
     this.state = this.load();
     this.messages = { add: "" };
+  }
+
+  /** Icons by food kind, for the row and the list. */
+  static CATEGORY_ICON = {
+    produce: "carrot",
+    dairy: "milk",
+    protein: "egg-fried",
+    grain: "wheat",
+    pantry: "package",
+    bakery: "croissant",
+    drinks: "cup-soda",
+    leftovers: "utensils-crossed",
+  };
+
+  /** Colours by storage place, so a row says where it lives before you read it. */
+  static PLACE = {
+    fridge: "bg-sky-50 text-sky-600 ring-sky-200",
+    freezer: "bg-indigo-50 text-indigo-600 ring-indigo-200",
+    pantry: "bg-amber-50 text-amber-700 ring-amber-200",
+    counter: "bg-lime-50 text-lime-700 ring-lime-200",
+  };
+
+  /** The words the page uses for each place. */
+  static PLACE_LABEL = { fridge: "Fridge", freezer: "Freezer", pantry: "Pantry", counter: "Counter" };
+
+  /** The badge each expiry status wears. */
+  static BADGE = { expired: "chip-rose", today: "chip-amber", soon: "chip-amber", fresh: "chip-emerald" };
+
+  /** The dot colour each status uses in the radar list. */
+  static DOT = { expired: "bg-rose-500", today: "bg-amber-500", soon: "bg-amber-400", fresh: "bg-emerald-500" };
+
+  /**
+   * A short date such as "Dec 18", for a row where the full date is too long.
+   *
+   * @param {string} day - YYYY-MM-DD.
+   * @returns {string} The short label, or the input when it is not a date.
+   */
+  static shortDate(day) {
+    const date = parseDay(day);
+    if (!date) return day;
+    return date.toLocaleDateString("en-US", { month: "short", day: "numeric" });
   }
 
   /**
@@ -366,6 +423,7 @@ export class PantryPage {
         version: Number.isInteger(parsed.version) ? parsed.version : 1,
         items: parsed.items,
         waste: Array.isArray(parsed.waste) ? parsed.waste : [],
+        history: Array.isArray(parsed.history) ? parsed.history : [],
         createdAt: parsed.createdAt || this.today(),
       };
     } catch (error) {
@@ -429,6 +487,11 @@ export class PantryPage {
     const waste = this.state.waste.map((entry) => ({ ...entry }));
     const month = today.slice(0, 7);
     const wastedThisMonth = waste.filter((entry) => String(entry.discardedOn).startsWith(month));
+    const history = Array.isArray(this.state.history) ? this.state.history : [];
+    const weekAgo = parseDay(today);
+    weekAgo.setDate(weekAgo.getDate() - 6);
+    const addedThisWeek = history.filter((entry) => entry.kind === "added" && entry.on >= isoDay(weekAgo)).length;
+    const eatenThisMonth = history.filter((entry) => entry.kind === "used" && String(entry.on).startsWith(month)).length;
     return {
       today,
       todayLabel: this.dayLabel(today),
@@ -439,6 +502,9 @@ export class PantryPage {
         items: items.length,
         useItSoon: soon.length,
         expired: items.filter((item) => item.status === "expired").length,
+        fresh: items.filter((item) => item.status === "fresh").length,
+        addedThisWeek,
+        eatenThisMonth,
         discardedThisMonth: wastedThisMonth.length,
       },
       wasteLog: waste.slice(-12).reverse(),
@@ -544,6 +610,26 @@ export class PantryPage {
   }
 
   /**
+   * Append one line to the activity history the charts read. Kept short, so a long-lived
+   * shelf does not grow without bound.
+   *
+   * @param {string} kind - added, used or wasted.
+   * @param {object} item - The stored item.
+   * @param {number} [qty] - How much moved; the item's whole amount by default.
+   */
+  record(kind, item, qty = item.qty) {
+    if (!Array.isArray(this.state.history)) this.state.history = [];
+    this.state.history.push({
+      on: this.today(),
+      kind,
+      name: item.name,
+      qty,
+      unit: item.unit,
+    });
+    if (this.state.history.length > 400) this.state.history = this.state.history.slice(-400);
+  }
+
+  /**
    * Put one item on the shelf.
    *
    * @param {object} input - name, qty, unit, category, expires, location, note.
@@ -565,6 +651,7 @@ export class PantryPage {
       note: value.note,
     };
     this.state.items.push(item);
+    this.record("added", item);
     this.bump();
     this.render();
     return {
@@ -598,6 +685,7 @@ export class PantryPage {
       return { ok: false, reason: `Only ${item.qty} ${item.unit} of ${item.name} is in the pantry.`, field: "qty" };
     }
     item.qty = Math.round((item.qty - qtyNumber) * 1000) / 1000;
+    this.record("used", item, qtyNumber);
     let removed = false;
     if (item.qty <= 0) {
       this.state.items = this.state.items.filter((entry) => entry.id !== item.id);
@@ -683,6 +771,7 @@ export class PantryPage {
       discardedOn: this.today(),
     };
     this.state.waste.push(entry);
+    this.record("wasted", item, qtyNumber);
     item.qty = Math.round((item.qty - qtyNumber) * 1000) / 1000;
     let removed = false;
     if (item.qty <= 0) {
@@ -778,7 +867,17 @@ export class PantryPage {
     setText("today-label", state.todayLabel);
     setText("stat-items", String(state.summary.items));
     setText("stat-soon", String(state.summary.useItSoon));
+    setText("stat-soon-days", String(state.soonDays));
+    setText("stat-expired", String(state.summary.expired));
+    setText("stat-added", String(state.summary.addedThisWeek));
     setText("stat-wasted", String(state.summary.discardedThisMonth));
+    setText("shelf-count", `${state.pantry.length} ${state.pantry.length === 1 ? "item" : "items"}`);
+    setText(
+      "shelf-summary",
+      state.pantry.length
+        ? `${state.summary.items} on the shelf · ${state.summary.useItSoon} to use soon · ${state.summary.fresh} with time left`
+        : "The shelf is empty. Add what you brought home.",
+    );
 
     const pantryList = document.getElementById("pantry-list");
     if (pantryList) {
@@ -800,13 +899,21 @@ export class PantryPage {
       const soon = state.pantry.filter((item) => item.status !== "fresh");
       for (const item of soon) {
         const row = document.createElement("li");
-        row.className = `soon-row soon-${item.status}`;
-        row.textContent = `${item.name} — ${item.qty} ${item.unit} · ${item.daysLabel}`;
+        row.className = `soon-row soon-${item.status} flex items-center gap-2 rounded-lg px-2 py-1.5 text-slate-700 hover:bg-slate-50`;
+        const dot = document.createElement("span");
+        dot.className = `h-1.5 w-1.5 shrink-0 rounded-full ${PantryPage.DOT[item.status]}`;
+        const text = document.createElement("span");
+        text.className = "min-w-0 flex-1 truncate text-xs";
+        text.textContent = `${item.name} — ${item.qty} ${item.unit} · ${item.daysLabel}`;
+        const badge = document.createElement("span");
+        badge.className = `shrink-0 ${PantryPage.BADGE[item.status]}`;
+        badge.textContent = item.status === "expired" ? "past" : item.daysLeft === 0 ? "today" : `${item.daysLeft}d`;
+        row.append(dot, text, badge);
         soonList.append(row);
       }
       if (!soon.length) {
         const row = document.createElement("li");
-        row.className = "empty";
+        row.className = "empty rounded-lg px-2 py-3 text-xs text-slate-500";
         row.textContent = "Nothing is about to turn. Good week.";
         soonList.append(row);
       }
@@ -817,13 +924,33 @@ export class PantryPage {
       wasteList.replaceChildren();
       for (const entry of state.wasteLog) {
         const row = document.createElement("li");
-        row.textContent = `${entry.discardedOn} · ${entry.name} ${entry.qty} ${entry.unit} — ${entry.reason}`;
+        row.className =
+          "flex items-start gap-2.5 rounded-xl border border-slate-200/70 bg-white px-3 py-2 text-sm text-slate-700";
+        const tile = document.createElement("span");
+        tile.className = "icon-tile h-7 w-7 rounded-lg bg-rose-50 text-rose-500 ring-rose-100";
+        tile.append(icon("trash-2", "h-3.5 w-3.5"));
+        const body = document.createElement("span");
+        body.className = "min-w-0";
+        const line = document.createElement("span");
+        line.className = "block font-medium text-slate-800";
+        line.textContent = `${entry.name} ${entry.qty} ${entry.unit} — ${entry.reason}`;
+        const when = document.createElement("span");
+        when.className = "block text-[11px] text-slate-400";
+        when.textContent = `${entry.discardedOn}${entry.expired ? " · was past its date" : ""}`;
+        body.append(line, when);
+        row.append(tile, body);
         wasteList.append(row);
       }
       if (!state.wasteLog.length) {
         const row = document.createElement("li");
-        row.className = "empty";
-        row.textContent = "Nothing thrown away yet.";
+        row.className =
+          "empty flex items-start gap-2.5 rounded-xl border border-dashed border-slate-200 px-3 py-3 text-sm text-slate-500";
+        const tile = document.createElement("span");
+        tile.className = "icon-tile h-7 w-7 rounded-lg bg-brand-50 text-brand-600 ring-brand-100";
+        tile.append(icon("circle-check-big", "h-3.5 w-3.5"));
+        const text = document.createElement("span");
+        text.textContent = "Nothing thrown away yet. Every item you finish is one that never gets logged here.";
+        row.append(tile, text);
         wasteList.append(row);
       }
     }
@@ -834,6 +961,12 @@ export class PantryPage {
     const form = document.getElementById("add-form");
     if (form) {
       form.classList.toggle("has-message", Boolean(this.messages.add));
+    }
+
+    // ui.js draws the charts, filters and counters from this one event, so the page and
+    // those views never disagree with the shelf.
+    if (typeof window !== "undefined" && typeof window.dispatchEvent === "function") {
+      window.dispatchEvent(new window.CustomEvent("pantry:render", { detail: state }));
     }
   }
 
@@ -847,33 +980,68 @@ export class PantryPage {
     const row = document.createElement("li");
     row.className = `item item-${item.status}`;
     row.dataset.id = item.id;
+    row.dataset.location = item.location;
+    row.dataset.status = item.status;
+    row.dataset.search = [item.name, item.category, item.location, item.expires, item.daysLabel, item.note]
+      .join(" ")
+      .toLowerCase();
+
+    const tile = document.createElement("span");
+    tile.className = `icon-tile ${PantryPage.PLACE[item.location] || PantryPage.PLACE.pantry}`;
+    tile.title = PantryPage.PLACE_LABEL[item.location] || item.location;
+    tile.append(icon(PantryPage.CATEGORY_ICON[item.category] || "package", "h-4 w-4"));
+
+    const body = document.createElement("span");
+    body.className = "min-w-0";
+    const top = document.createElement("span");
+    top.className = "flex min-w-0 items-center gap-1.5";
     const name = document.createElement("span");
-    name.className = "item-name";
+    name.className = "item-name truncate text-sm font-medium text-slate-900";
     name.textContent = item.name;
-    const amount = document.createElement("span");
-    amount.className = "item-amount";
-    amount.textContent = `${item.qty} ${item.unit}`;
+    const kind = document.createElement("span");
+    kind.className = "chip-slate hidden shrink-0 sm:inline-flex";
+    kind.textContent = item.category;
+    top.append(name, kind);
+
+    const meta = document.createElement("span");
+    meta.className = "item-amount mt-0.5 block truncate text-[11px] text-slate-500";
+    const shortDate = PantryPage.shortDate(item.expires);
+    meta.textContent = `${item.qty} ${item.unit} · ${PantryPage.PLACE_LABEL[item.location] || item.location} · eat by ${shortDate}`;
+    if (item.note) {
+      const note = document.createElement("span");
+      note.className = "block truncate text-[11px] italic text-slate-400";
+      note.textContent = item.note;
+      body.append(top, meta, note);
+    } else {
+      body.append(top, meta);
+    }
+
+    const right = document.createElement("span");
+    right.className = "flex items-center gap-1.5";
     const when = document.createElement("span");
-    when.className = `item-when status-${item.status}`;
+    when.className = `item-when status-${item.status} ${PantryPage.BADGE[item.status]}`;
     when.textContent = item.daysLabel;
-    const place = document.createElement("span");
-    place.className = "item-place";
-    place.textContent = item.location;
     const actions = document.createElement("span");
-    actions.className = "item-actions";
+    actions.className = "item-actions row-actions";
     const use = document.createElement("button");
     use.type = "button";
+    use.className = "icon-btn hover:bg-brand-50 hover:text-brand-700";
     use.dataset.action = "use";
     use.dataset.id = item.id;
-    use.textContent = "Used 1";
+    use.title = `Use one ${item.unit} of ${item.name}`;
+    use.setAttribute("aria-label", `Use one ${item.unit} of ${item.name}`);
+    use.append(icon("utensils-crossed", "h-4 w-4"));
     const bin = document.createElement("button");
     bin.type = "button";
-    bin.className = "ghost";
+    bin.className = "icon-btn hover:bg-rose-50 hover:text-rose-600";
     bin.dataset.action = "discard";
     bin.dataset.id = item.id;
-    bin.textContent = "Threw away";
+    bin.title = `Throw ${item.name} away`;
+    bin.setAttribute("aria-label", `Throw ${item.name} away`);
+    bin.append(icon("trash-2", "h-4 w-4"));
     actions.append(use, bin);
-    row.append(name, amount, when, place, actions);
+    right.append(when, actions);
+    row.append(tile, body, right);
     return row;
   }
 
@@ -887,29 +1055,60 @@ export class PantryPage {
     list.replaceChildren();
     for (const recipe of result.cookNow.slice(0, 4)) {
       const card = document.createElement("li");
-      card.className = "recipe";
-      const title = document.createElement("strong");
+      card.className =
+        "recipe group rounded-xl border border-slate-200/80 bg-gradient-to-br from-white to-slate-50/70 p-3 transition hover:border-brand-300 hover:shadow-soft";
+      const head = document.createElement("div");
+      head.className = "flex items-start justify-between gap-2";
+      const title = document.createElement("p");
+      title.className = "text-sm font-semibold leading-snug text-slate-900";
       title.textContent = recipe.name;
-      const meta = document.createElement("span");
-      meta.textContent = ` · ${recipe.minutes} min · uses ${recipe.uses.map((use) => use.item).join(", ")}`;
-      card.append(title, meta);
+      const minutes = document.createElement("span");
+      minutes.className = "chip-slate shrink-0";
+      minutes.textContent = `${recipe.minutes} min`;
+      head.append(title, minutes);
+      const uses = document.createElement("p");
+      uses.className = "mt-1 text-[11px] leading-relaxed text-slate-500";
+      uses.textContent = `Uses ${recipe.uses.map((use) => use.item).join(", ")}`;
+      card.append(head, uses);
       if (recipe.usesSoon.length) {
-        const flag = document.createElement("em");
-        flag.className = "uses-soon";
-        flag.textContent = ` Saves ${recipe.usesSoon.join(", ")}`;
+        const flag = document.createElement("p");
+        flag.className = "uses-soon mt-1.5 inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-medium text-amber-800 ring-1 ring-inset ring-amber-200";
+        flag.append(icon("clock", "h-3 w-3"));
+        flag.append(document.createTextNode(`Saves ${recipe.usesSoon.join(", ")}`));
         card.append(flag);
       }
+      const open = document.createElement("button");
+      open.type = "button";
+      open.className = "mt-2 text-[11px] font-semibold text-brand-700 hover:text-brand-900";
+      open.dataset.recipe = recipe.id;
+      open.textContent = "Show the steps →";
+      card.append(open);
       list.append(card);
     }
     if (!result.cookNow.length) {
       const card = document.createElement("li");
-      card.className = "empty";
+      card.className = "empty rounded-xl border border-dashed border-slate-200 px-3 py-4 text-xs text-slate-500";
       const short = result.almost[0];
       card.textContent = short
         ? `Nothing is complete today. Closest: ${short.name}, missing ${short.missing.join(", ")}.`
         : "Nothing on the shelf makes a full recipe yet.";
       list.append(card);
     }
+  }
+
+  /**
+   * Put the sample shelf back, for a visitor who cleared it and wants the demo again.
+   * It is the only operation that replaces the shelf wholesale, and the page asks first.
+   *
+   * @returns {object} The receipt.
+   */
+  resetSample() {
+    this.state = starterState(this.today());
+    this.state.version = 1;
+    this.save(this.state);
+    this.messages.add = "The sample shelf is back.";
+    this.render();
+    return { ok: true, count: this.state.items.length, version: this.state.version };
   }
 
   /**
@@ -987,7 +1186,19 @@ export class PantryPage {
       date.setDate(date.getDate() + 7);
       expires.value = isoDay(date);
     }
+    const reset = document.getElementById("shelf-reset");
+    if (reset) reset.addEventListener("click", this.onResetClick.bind(this));
     this.render();
+  }
+
+  /**
+   * Ask before replacing the shelf with the sample one, then do it.
+   */
+  onResetClick() {
+    const question = "Put the sample shelf back? Everything currently on the shelf is replaced. The waste log is kept.";
+    const confirmed = typeof window !== "undefined" && typeof window.confirm === "function" ? window.confirm(question) : true;
+    if (!confirmed) return;
+    this.resetSample();
   }
 }
 
