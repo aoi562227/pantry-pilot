@@ -493,6 +493,9 @@ function updateCharts(state) {
     const activity = months.reduce((sum, month) => sum + month.used + month.wasted, 0);
     empty.classList.toggle("hidden", activity > 0);
     empty.classList.toggle("flex", activity === 0);
+    // With no bars to show, the axes only get in the way of the message.
+    const canvas = document.querySelector("#chart-waste");
+    if (canvas) canvas.classList.toggle("invisible", activity === 0);
   }
 
   const note = document.querySelector("#waste-note");
