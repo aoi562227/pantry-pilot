@@ -52,7 +52,9 @@ export class AssistantMount {
       status.className = needsKey
         ? "mx-4 mt-4 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900"
         : "mx-4 mt-4 rounded-xl border border-brand-200 bg-brand-50 px-3 py-2 text-xs text-brand-900";
-      if (!needsKey) {
+      if (needsKey) {
+        AssistantMount.explain();
+      } else {
         AssistantMount.greet();
       }
       // The runtime opens its settings panel when it has no key. The page keeps the key
@@ -81,6 +83,19 @@ export class AssistantMount {
    */
   static needsKey(engine) {
     return !engine.mockLLM && !engine.publisherFundedLLM && (!engine.byokKey || engine.byokKey === "demo");
+  }
+
+  /**
+   * Say, in the chat, what works without a key. The runtime's own setup paragraph is long
+   * and reads like an error; this is the same fact in one sentence, next to a demo that
+   * needs no key at all.
+   */
+  static explain() {
+    const first = document.querySelector("#ns-msgs .ns-msg.bot");
+    if (first) {
+      first.textContent =
+        "I read this shelf for real once a model key is added — open ⚙ AI model settings below. Until then the live demo beside this panel runs the same five actions without a key, and changes this shelf for real.";
+    }
   }
 
   /** Replace the runtime's general first chat message with GREETING. */

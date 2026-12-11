@@ -32,16 +32,32 @@ export class AssistantMount {
         && !booted.engine.publisherFundedLLM
         && (!booted.engine.byokKey || booted.engine.byokKey === "demo");
       status.textContent = needsKey
-        ? "Assistant needs your AI provider key. Add it in AI model settings below."
+        ? "No model key yet. The fridge cards above answer the common questions; to talk to the real agent, open ⚙ AI model settings."
         : "Assistant connected to this page.";
-      if (!needsKey) {
+      status.className = needsKey
+        ? "mx-4 mt-4 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900"
+        : "mx-4 mt-4 rounded-xl border border-brand-200 bg-brand-50 px-3 py-2 text-xs text-brand-900";
+      if (needsKey) {
+        AssistantMount.explain();
+      } else {
         AssistantMount.greet();
       }
+      const settings = document.querySelector("#agent-app details.ns-settings");
+      if (settings) settings.removeAttribute("open");
       return booted.engine;
     } catch (error) {
       status.textContent = "The assistant could not load. The fridge list below still works.";
       console.error("Assistant startup failed", error);
       return null;
+    }
+  }
+
+  /** One sentence for a visitor with no key, instead of the runtime's setup paragraph. */
+  static explain() {
+    const first = document.querySelector("#ns-msgs .ns-msg.bot");
+    if (first) {
+      first.textContent =
+        "I answer from this page's fridge list once a model key is added — open ⚙ AI model settings below. Until then the cards above answer the same questions.";
     }
   }
 

@@ -112,8 +112,9 @@ export const RECIPES = [
   },
 ];
 
-const DAIRY = ["milk", "yogurt", "cheese", "butter", "cream"];const PROTEIN = ["egg", "tofu", "chicken", "beef", "pork", "fish", "tuna", "ham"];
-const GRAIN = ["rice", "pasta", "noodle", "bread", "flour", "oat"];
+const DAIRY = ["milk", "yogurt", "yoghurt", "cheese", "cheddar", "parmesan", "mozzarella", "feta", "gouda", "butter", "cream", "ricotta"];
+const PROTEIN = ["egg", "tofu", "tempeh", "chicken", "beef", "pork", "fish", "tuna", "ham", "bacon", "sausage", "lentil", "bean"];
+const GRAIN = ["rice", "pasta", "spaghetti", "macaroni", "penne", "noodle", "bread", "flour", "oat", "quinoa", "cereal", "tortilla"];
 const DRINKS = ["juice", "water", "cola", "beer", "wine", "tea", "coffee"];
 
 // A recipe ingredient is matched against the shelf by any of its names, so "Spaghetti"
@@ -869,7 +870,9 @@ export class PantryPage {
     setText("stat-soon", String(state.summary.useItSoon));
     setText("stat-soon-days", String(state.soonDays));
     setText("stat-expired", String(state.summary.expired));
-    setText("stat-added", String(state.summary.addedThisWeek));
+    setText("stat-fresh", String(state.summary.fresh));
+    setText("waste-month", String(state.summary.discardedThisMonth));
+    setText("waste-eaten", String(state.summary.eatenThisMonth));
     setText("stat-wasted", String(state.summary.discardedThisMonth));
     setText("shelf-count", `${state.pantry.length} ${state.pantry.length === 1 ? "item" : "items"}`);
     setText(
@@ -1030,7 +1033,7 @@ export class PantryPage {
     use.dataset.id = item.id;
     use.title = `Use one ${item.unit} of ${item.name}`;
     use.setAttribute("aria-label", `Use one ${item.unit} of ${item.name}`);
-    use.append(icon("utensils-crossed", "h-4 w-4"));
+    use.append(icon("utensils", "h-4 w-4"));
     const bin = document.createElement("button");
     bin.type = "button";
     bin.className = "icon-btn hover:bg-rose-50 hover:text-rose-600";
@@ -1070,11 +1073,20 @@ export class PantryPage {
       uses.className = "mt-1 text-[11px] leading-relaxed text-slate-500";
       uses.textContent = `Uses ${recipe.uses.map((use) => use.item).join(", ")}`;
       card.append(head, uses);
-      if (recipe.usesSoon.length) {
+      const soon = recipe.uses.filter((use) => use.daysLeft >= 0 && use.daysLeft <= SOON_DAYS);
+      const past = recipe.uses.filter((use) => use.daysLeft < 0);
+      if (past.length) {
+        const flag = document.createElement("p");
+        flag.className = "mt-1.5 inline-flex items-center gap-1 rounded-full bg-rose-50 px-2 py-0.5 text-[10px] font-medium text-rose-700 ring-1 ring-inset ring-rose-200";
+        flag.append(icon("triangle-alert", "h-3 w-3"));
+        flag.append(document.createTextNode(`Check ${past.map((use) => use.item).join(", ")} — past its date`));
+        card.append(flag);
+      }
+      if (soon.length) {
         const flag = document.createElement("p");
         flag.className = "uses-soon mt-1.5 inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-medium text-amber-800 ring-1 ring-inset ring-amber-200";
         flag.append(icon("clock", "h-3 w-3"));
-        flag.append(document.createTextNode(`Saves ${recipe.usesSoon.join(", ")}`));
+        flag.append(document.createTextNode(`Saves ${soon.map((use) => use.item).join(", ")}`));
         card.append(flag);
       }
       const open = document.createElement("button");
