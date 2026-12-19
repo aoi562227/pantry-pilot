@@ -1,5 +1,9 @@
 # Pantry Pilot
 
+> **Voting for Pantry Pilot** — if this project looks useful to you, a vote helps it reach more people:
+> - **Seonbom AI Expo (선봄 AI 박람회)** — AI service booth, visitor voting closes **21 December 2026 (KST)**: [vote on Seonbom](https://seonbom.com/b/pantry-pilot-pantry-pilot-v1nu3?f=share)
+> - **Cheotseon AI Debut Exhibition (첫선 AI 등단전)** — visitor voting open until **31 January 2027**: [vote on Cheotseon](https://cheotseon.com/expo?booth=entry-mxpgckao-g15uy)
+
 **An open agentic website for the kitchen shelf — and a second agent site next door that takes the food you cannot eat in time.**
 
 Pantry Pilot keeps the fridge, the freezer, the pantry and the counter in one list, watches what is about to turn, shows what can be cooked from what is already there, and keeps a waste log you cannot quietly edit. An assistant answers questions about that shelf and changes it when you ask, in your own browser, on your own model key. When something will not be eaten in time, the assistant can ask the **Open Fridge** partner site which community fridges are open and what they accept, after you agree to the contact.
