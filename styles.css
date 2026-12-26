@@ -109,9 +109,127 @@ body {
   overflow-x: hidden;
 }
 
+/* Cheotseon AI Debut Stage (첫선 AI 등단전) voting banner: one slim strip above the header,
+   in the same navy as the official live badge, and a badge row at the foot of the page. */
+.cheot-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2px 14px;
+  padding: 8px 16px;
+  background: linear-gradient(90deg, #0b1533 0%, #172554 50%, #0b1533 100%);
+  color: #dce7ff;
+  font-size: 12.5px;
+  line-height: 1.45;
+  text-align: center;
+  text-decoration: none;
+  border-bottom: 1px solid #31466e;
+  transition: background-color 0.15s ease;
+}
+
+.cheot-bar:hover {
+  background: #0f1d42;
+}
+
+.cheot-bar:focus-visible {
+  outline: 2px solid #fbbf24;
+  outline-offset: -2px;
+}
+
+.cheot-bar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.cheot-bar-brand strong {
+  color: #ffffff;
+  font-weight: 800;
+}
+
+.cheot-bar-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: #fbbf24;
+  box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.22);
+}
+
+.cheot-bar-text {
+  color: #b9c8ea;
+}
+
+.cheot-bar-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 10px;
+  border-radius: 9999px;
+  background: #fbbf24;
+  color: #0b1533;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.cheot-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 16px 28px;
+  color: var(--pp-muted);
+  font-size: 12px;
+}
+
+@media (min-width: 640px) {
+  .cheot-foot {
+    padding: 0 24px 28px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .cheot-foot {
+    padding: 0 32px 28px;
+  }
+}
+
+.cheot-foot-badge {
+  display: inline-flex;
+  border-radius: 8px;
+  transition: transform 0.15s ease;
+}
+
+.cheot-foot-badge:hover {
+  transform: translateY(-1px);
+}
+
+.cheot-foot-badge img {
+  display: block;
+  height: 44px;
+  width: auto;
+}
+
+.cheot-foot-note {
+  margin: 0;
+}
+
+.cheot-foot-note a {
+  color: #047857;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 @media print {
   header,
   footer,
+  .cheot-bar,
   #assistant,
   #demo-trace,
   #toast-stack {

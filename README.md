@@ -1,8 +1,8 @@
 # Pantry Pilot
 
-> **Voting for Pantry Pilot** — if this project looks useful to you, a vote helps it reach more people:
-> - **Seonbom AI Expo (선봄 AI 박람회)** — AI service booth, visitor voting closes **21 December 2026 (KST)**: [vote on Seonbom](https://seonbom.com/b/pantry-pilot-pantry-pilot-v1nu3?f=share)
-> - **Cheotseon AI Debut Exhibition (첫선 AI 등단전)** — visitor voting open until **31 January 2027**: [vote on Cheotseon](https://cheotseon.com/expo?booth=entry-mxpgckao-g15uy)
+[![Pantry Pilot — Cheotseon AI Debut Stage live votes and rank](https://cheotseon.com/api/expo/badge?slug=entry-mxpgckao-g15uy)](https://cheotseon.com/expo?booth=entry-mxpgckao-g15uy&utm_source=badge&utm_medium=embed)
+
+> **Pantry Pilot is competing in 첫선 AI 등단전 (Cheotseon AI Debut Stage, Round 1)** — a free online exhibition where visitors try each entry and vote, no login needed. Voting runs until **31 January 2027 (KST)**; winners are 60% visitor votes and 40% host review. If it looks useful to you, [vote for Pantry Pilot on Cheotseon](https://cheotseon.com/expo?booth=entry-mxpgckao-g15uy) — one vote per entry per day.
 
 **An open agentic website for the kitchen shelf — and a second agent site next door that takes the food you cannot eat in time.**
 

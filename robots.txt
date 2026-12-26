@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aoi562227.github.io/pantry-pilot/sitemap.xml
